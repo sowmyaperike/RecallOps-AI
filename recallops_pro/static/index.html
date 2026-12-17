@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecallOps / Incident Command</title><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">R<span></span></div><div><strong>recall<span>ops</span></strong><small>INCIDENT COMMAND</small></div></div>
+  <div class="workspace"><span class="workspace-icon">◈</span><div><b>Sandbox workspace</b><small>Local environment</small></div></div>
+  <nav aria-label="Workspace"><button class="nav active" data-page="command"><span>▦</span> Incident command</button><button class="nav" data-page="compare"><span>⇄</span> Memory evaluation</button><button class="nav" data-page="memory"><span>◉</span> Evidence &amp; learning</button></nav>
+  <div class="sidebar-bottom"><div class="connection-title">INTEGRATIONS</div><div id="integrations"></div><div class="safe"><span>◆</span> Sandbox only<small>No production systems connected.</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="overline">ENGINEERING / DEVOPS</span><h1 id="pageTitle">Incident command</h1></div><div class="righttop"><span class="pill"><i></i> Simulation environment</span><button class="ghost" id="resetBtn">↻ New run</button></div></header>
+<div id="error" role="alert" hidden></div>
+<section id="command" class="page">
+  <div class="intro"><div><h2>Incident response workspace</h2><p>Investigate an outage, validate a sandbox recovery, and preserve what worked.</p></div><label class="switch"><input id="memoryToggle" type="checkbox" checked><span></span> Hindsight memory</label></div>
+  <div class="incident-strip"><div><span class="label">ACTIVE INCIDENT</span><div class="incident-title"><span id="severity"></span><h3 id="incTitle"></h3></div><p id="incSymptoms"></p></div><div class="incident-controls"><label for="caseSelect">Scenario</label><select id="caseSelect"></select><button class="primary" id="loadCase">Open incident <span>↗</span></button></div></div>
+  <div class="metrics" id="metrics"></div>
+  <div class="main-grid">
+    <section class="panel telemetry"><div class="panel-head"><div><h3>Service telemetry</h3><small id="serviceName"></small></div><span class="pill muted">Synthetic data</span></div><div class="chart-head"><b>Request error rate</b><span>%</span></div><canvas id="chart" width="720" height="180" aria-label="Simulated error rate over scenario steps"></canvas><div class="loghead"><b>Event stream</b><span id="logCount"></span></div><div class="logs" id="logs"></div></section>
+    <section class="panel investigation"><div class="panel-head"><div><h3>AI investigation</h3><small>Groq analysis grounded in retrieved evidence</small></div><span id="aiBadge" class="pill muted">Ready</span></div><button class="primary investigate-button" id="analyzeBtn">Run investigation <span>↗</span></button><div id="analysisBody" class="empty"><div class="empty-icon">◎</div><b>Awaiting investigation</b><p>Analyze the active incident to prioritize your next action.</p></div></section>
+  </div>
+  <section class="panel action-panel"><div class="panel-head"><div><h3>Recovery actions</h3><small>Execute only in the deterministic sandbox. Changes require approval.</small></div><span id="actionStatus" class="pill muted">Awaiting recovery</span></div><div id="actions" class="action-grid"></div><div id="history" class="action-history"></div><div class="retain-row"><div><b>Preserve verified knowledge</b><small id="retainHint">Complete the correct change and health check before saving.</small></div><button id="retainBtn" class="primary" disabled>Retain in Hindsight ↗</button></div></section>
+  <section class="panel"><div class="panel-head"><div><h3>Custom incident advisory</h3><small>Read-only analysis. No sandbox action is executed for external logs.</small></div></div><textarea id="customInput" placeholder="Paste sanitized incident symptoms or logs (no credentials, personal data, or production secrets)."></textarea><button class="ghost" id="customBtn">Analyze sanitized incident</button><div id="customResult"></div></section>
+</section>
+<section id="compare" class="page" hidden><div class="intro"><div><h2>Memory impact evaluation</h2><p>Two live model calls, identical fresh incident input, same model. Only memory access changes.</p></div></div><div class="panel"><div class="panel-head"><div><h3 id="compareCase"></h3><small>Choose a fresh scenario in Incident command before comparing.</small></div><button class="primary" id="compareBtn">Run live A/B evaluation ↗</button></div><div id="compareOutput" class="compare-grid"><div class="empty"><b>Stateless baseline</b><p>Waiting for a live run.</p></div><div class="empty"><b>Hindsight-assisted</b><p>Waiting for a live run.</p></div></div><p class="note">This is an illustrative single-scenario evaluation, not a production benchmark. Cause mention is a simple text-match proxy; processing latency is not recovery time.</p></div></section>
+<section id="memory" class="page" hidden><div class="intro"><div><h2>Evidence &amp; learning</h2><p>Inspect retrieved memory records and the audit trail of actual actions.</p></div></div><div class="panel"><div class="panel-head"><div><h3>Retrieved evidence</h3><small id="bankName"></small></div></div><div id="evidence"></div></div><div class="panel"><div class="panel-head"><div><h3>Current run audit trail</h3><small>Actual sandbox actions and API outcomes in this run.</small></div><button id="downloadBtn" class="ghost">Export run JSON ↓</button></div><div id="audit"></div></div></section>
+<footer>RecallOps · Sandbox incident intelligence <span>Hindsight + Groq · Human-approved simulated recovery</span></footer>
+</main></div>
+<dialog id="approvalDialog"><form method="dialog"><span class="overline">HUMAN APPROVAL REQUIRED</span><h2 id="approvalTitle"></h2><p>This applies a deterministic change to the local simulated incident, never to real infrastructure.</p><div class="dialog-actions"><button value="cancel" class="ghost">Cancel</button><button value="approve" class="primary">Approve sandbox action</button></div></form></dialog>
+<script src="/app.js"></script></body></html>
